@@ -40,6 +40,11 @@ export abstract class Generator extends Buyable implements Generatable, Storable
     return this.amount.mul(this.multiplier) as Num
   }
 
+  /** Output for one unit of game time at the current amount and multiplier. */
+  getGenerationRate(): Num {
+    return this.isUnlocked() && this.isEnabled() ? this.getGenerateAmount() : Num.ZERO;
+  }
+
   override run(speed: Num): any {
     // Build local multiplier (excluding globalMultiplier)
     let localMultiplier = this.baseMultiplier

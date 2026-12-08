@@ -27,7 +27,7 @@
 
 .foundry-header {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) minmax(15rem, .65fr);
   align-items: center;
   gap: 2rem;
   padding: 2rem;
@@ -133,6 +133,39 @@ h2 {
 .effect-grid strong { color: #bae6fd; font-family: monospace; }
 .effect-grid small { color: #7898a8; }
 
+.foundry-telemetry {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.foundry-telemetry > div {
+  padding: .6rem .85rem;
+  border-left: 2px solid var(--foundry-orange);
+  background: rgba(255, 138, 61, .075);
+}
+
+.foundry-telemetry dt { color: #c9aaa4; }
+.foundry-telemetry small {
+  display: block;
+  color: #c9aaa4;
+  font: normal .9rem/1.3 system-ui, sans-serif;
+}
+.foundry-telemetry dd {
+  margin: .15rem 0 0;
+  color: #ffd0c7;
+  font: 700 1.15rem monospace;
+  overflow-wrap: anywhere;
+}
+
+.foundry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .4fr);
+  align-items: start;
+  gap: 1rem;
+}
+
 .generator-bay,
 .control-bay {
   padding: 1.5rem;
@@ -205,15 +238,15 @@ h2 {
   background: rgba(255, 77, 77, .16);
 }
 
-.control-bay { margin-top: 1rem; }
 .warning-stripe {
-  width: 7rem;
+  width: 3rem;
+  flex-shrink: 0;
   height: .75rem;
   background: linear-gradient(90deg, transparent, var(--foundry-red), transparent);
   opacity: .55;
 }
 
-.system-upgrades { padding: .5rem 0; }
+.system-upgrades { display: grid; gap: .65rem; }
 .foundry-info { width: 60%; margin: 1.5rem auto 0; }
 
 :host ::ng-deep .generator-module app-generator button.red {
@@ -268,6 +301,9 @@ h2 {
 }
 
 :host ::ng-deep .system-upgrades app-upgrade button.red {
+  width: 100%;
+  min-height: 7rem;
+  padding: .85rem;
   border: 1px solid rgba(255, 77, 77, .55);
   border-radius: 0;
   background-image: radial-gradient(circle at top, rgba(255, 77, 77, .12), transparent 55%);
@@ -285,7 +321,9 @@ h2 {
 
 @media (max-width: 700px) {
   .foundry-shell { padding: 1rem; }
-  .foundry-header { grid-template-columns: auto 1fr; gap: 1rem; }
+  .foundry-header { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .foundry-telemetry { grid-column: 1 / -1; }
+  .foundry-grid { grid-template-columns: minmax(0, 1fr); }
   .particle-core { width: 5.5rem; height: 5.5rem; }
   .orbit { width: 5rem; height: 1.8rem; }
   .flow-guide { grid-template-columns: 1fr; text-align: center; }
