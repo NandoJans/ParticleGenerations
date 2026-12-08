@@ -38,6 +38,10 @@ export class TickService {
   iterationsInterval: any;
   localStorageHelper: LocalStorageHelper = new LocalStorageHelper('app', 'lastSave');
   firstTick: boolean = true;
+  private readonly ticksPerSecond = App.isDev() ? 60 : 20;
+  // Keep the existing dev speed-up and compensate for the configured tick frequency.
+  private readonly gameMultiplier = new Num(App.isDev() ? 2 : 1, -1)
+    .mul(new Num(20 / this.ticksPerSecond, 0));
 
   constructor(
     private dataManagerService: DataManagerService,
@@ -110,6 +114,10 @@ export class TickService {
 
   iterations: number = 0;
 
+  getGameSpeedPerSecond(): Num {
+    return this.gameMultiplier.mul(new Num(this.ticksPerSecond, 0));
+  }
+
   startIntervals() {
     this.clearIntervals()
     this.setIntervals()
@@ -122,24 +130,10 @@ export class TickService {
       this.applyCalculationOrder();
     }
 
-    const fps = (App.isDev()) ? 60 : 20;
-    const baseMultiplier = (App.isDev()) ? new Num(2, -1) : new Num(1, -1);
-    // The game multiplier is based on fps, the more fps, the less game multiplier
-    const gameMultiplier = baseMultiplier.mul(new Num(20 / fps, 0));
-
-
     this.mainInterval = setInterval(() => {
       this.iterations++;
-
-      // In dev, we speed up the game tick so we can test the game tick more easily.
-      if (App.isDev()) {
-
-        this.gameTick(gameMultiplier);
-      } else {
-
-        this.gameTick(gameMultiplier);
-      }
-    }, 1000 / fps)
+      this.gameTick(this.gameMultiplier);
+    }, 1000 / this.ticksPerSecond);
 
     this.iterationsInterval = setInterval(() => {
       console.log('Iterations: '+this.iterations+'/s')
