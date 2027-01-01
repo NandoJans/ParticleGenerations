@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {HoldingRecord} from '../../../classes/records/holdings/holding-record';
 import {Holding} from '../../../classes/features/holding';
 import {UpgradeRecord} from '../../../classes/records/upgrades/upgrade-record';
@@ -19,6 +19,7 @@ import {MultiplierRecord} from '../../../classes/records/multipliers/multiplier-
   selector: 'app-green-nuclear',
   templateUrl: './green-nuclear.component.html',
   styleUrl: './green-nuclear.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GreenNuclearComponent {

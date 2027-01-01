@@ -1,12 +1,9 @@
-import { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.particlegenerations.app',
+  appId: 'com.nandojans.particlegenerations',
   appName: 'particle-generations',
-  webDir: 'docs/',
-  server: {
-    androidScheme: 'https'
-  }
+  webDir: 'docs/browser'
 };
 
 export default config;

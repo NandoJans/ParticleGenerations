@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {MessageStepsService} from "../../../services/message-steps.service";
 import {faArrowLeft, faArrowRight, faCheck, IconDefinition} from "@fortawesome/free-solid-svg-icons";
 
@@ -6,6 +6,7 @@ import {faArrowLeft, faArrowRight, faCheck, IconDefinition} from "@fortawesome/f
     selector: 'app-message-steps',
     templateUrl: './message-steps.component.html',
     styleUrls: ['./message-steps.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MessageStepsComponent implements OnInit {

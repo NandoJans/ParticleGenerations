@@ -1,4 +1,4 @@
-import {Component, Input, OnChanges, OnInit} from '@angular/core';
+import {Component, Input, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {HoldingDisplay} from "../../../classes/displays/holding-display";
@@ -8,6 +8,7 @@ import {HoldingDisplayLine} from "../../../interfaces/holding-display-line";
     selector: 'app-number-display',
     templateUrl: './number-display.component.html',
     styleUrls: ['./number-display.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NumberDisplayComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Num} from "../../../num";
 import {Automator} from "../../../classes/features/automator";
 import {AutomatorRecord} from "../../../classes/records/automators/automator-record";
@@ -11,6 +11,7 @@ import {OrderedExecutionAutomator} from "../../../classes/features/automators/or
   selector: 'app-automator',
   templateUrl: './automator.component.html',
   styleUrls: ['./automator.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutomatorComponent implements OnInit {

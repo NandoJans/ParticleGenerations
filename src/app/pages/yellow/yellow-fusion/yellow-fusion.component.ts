@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
@@ -10,6 +10,7 @@ import {Num} from "../../../num";
     selector: 'app-yellow-fusion',
     templateUrl: './yellow-fusion.component.html',
     styleUrls: ['./yellow-fusion.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YellowFusionComponent implements OnInit {

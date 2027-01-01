@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {HoldingRecord} from '../../../classes/records/holdings/holding-record';
 import {Holding} from '../../../classes/features/holding';
 import {BluePhaseService} from '../../../services/blue-phase.service';
@@ -12,6 +12,7 @@ import {GeneratorUpgrade} from '../../../classes/features/upgrades/generator-upg
   selector: 'app-blue-particles',
   templateUrl: './blue-particles.component.html',
   styleUrl: './blue-particles.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BlueParticlesComponent {

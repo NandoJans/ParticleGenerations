@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {YellowKeyHolding} from "../../../classes/features/holdings/yellow-key-holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {YellowPrestigeHolding} from "../../../classes/features/holdings/yellow-prestige-holding";
@@ -13,6 +13,7 @@ import {PrestigeLayersService} from "../../../services/prestige-layers.service";
     selector: 'app-yellow-upgrades',
     templateUrl: './yellow-upgrades.component.html',
     styleUrls: ['./yellow-upgrades.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YellowUpgradesComponent implements OnInit {

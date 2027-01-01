@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {Holding} from '../../../classes/features/holding';
 import {HoldingRecord} from '../../../classes/records/holdings/holding-record';
 import {BlueElement, createBlueElement, ElementCardKind} from '../../../classes/features/elements/blue-element';
@@ -8,6 +8,7 @@ import {BluePhaseService} from '../../../services/blue-phase.service';
   selector: 'app-blue-elements',
   templateUrl: './blue-elements.component.html',
   styleUrl: './blue-elements.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BlueElementsComponent {

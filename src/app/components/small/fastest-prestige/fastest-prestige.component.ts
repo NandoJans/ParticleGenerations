@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {PrestigeLayer} from "../../../classes/features/prestiges/prestige-layer";
 import {PrestigeLayersService} from "../../../services/prestige-layers.service";
 import {Num} from "../../../num";
@@ -7,6 +7,7 @@ import {Num} from "../../../num";
     selector: 'app-fastest-prestige',
     templateUrl: './fastest-prestige.component.html',
     styleUrls: ['./fastest-prestige.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FastestPrestigeComponent implements OnInit {

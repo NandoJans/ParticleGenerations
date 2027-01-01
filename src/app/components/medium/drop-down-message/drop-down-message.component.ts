@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {DropDownMessageService} from "../../../services/visuals/drop-down-message.service";
 
 @Component({
     selector: 'app-drop-down-message',
     templateUrl: './drop-down-message.component.html',
     styleUrls: ['./drop-down-message.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DropDownMessageComponent implements OnInit {

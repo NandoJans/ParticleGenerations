@@ -7,7 +7,8 @@ import {
   QueryList,
   ViewChildren,
   ViewChild,
-  HostListener
+  HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {GalaxyTreeUpgrade, RequireParent} from "../../../classes/features/upgrades/galaxy-tree-upgrade";
 import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
@@ -22,6 +23,7 @@ type Line = { x1:number; y1:number; x2:number; y2:number };
     selector: 'app-galaxy-tree-star',
     templateUrl: './galaxy-tree-star.component.html',
     styleUrls: ['./galaxy-tree-star.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GalaxyTreeStarComponent implements OnInit, AfterViewInit {

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {YellowStarChallenge} from "../../../classes/features/challenges/yellow-star-challenge";
 import {ChallengeRecord} from "../../../classes/records/challenges/challenge-record";
 import {ChallengeService} from "../../../services/interactables/challenge.service";
@@ -9,6 +9,7 @@ import {EnhancementService} from "../../../services/enhancement.service";
     selector: 'app-star',
     templateUrl: './star.component.html',
     styleUrls: ['./star.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StarComponent implements OnInit {

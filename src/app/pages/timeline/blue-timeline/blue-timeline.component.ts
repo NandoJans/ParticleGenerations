@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {Timeline} from '../../../classes/features/timeline/timeline';
 import {TimelineService} from '../../../services/timeline.service';
 
@@ -6,6 +6,7 @@ import {TimelineService} from '../../../services/timeline.service';
   selector: 'app-blue-timeline',
   templateUrl: './blue-timeline.component.html',
   styleUrl: './blue-timeline.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BlueTimelineComponent {

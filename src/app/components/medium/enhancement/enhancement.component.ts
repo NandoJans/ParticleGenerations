@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Enhancement} from "../../../classes/features/enhancements/enhancement";
 import {EnhancementRecord} from "../../../classes/records/enhancement-record";
 import {EnhancementService} from "../../../services/enhancement.service";
@@ -7,6 +7,7 @@ import {EnhancementService} from "../../../services/enhancement.service";
     selector: 'app-enhancement',
     templateUrl: './enhancement.component.html',
     styleUrls: ['./enhancement.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EnhancementComponent implements OnInit {

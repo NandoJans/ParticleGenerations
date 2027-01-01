@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {ComponentService} from '../../../services/component.service';
 import {Subscription} from 'rxjs';
 import {FontAwesomeModule} from "@fortawesome/angular-fontawesome";
@@ -18,6 +18,7 @@ import {RomanNumeralsHelper} from "../../../classes/helpers/roman-numerals-helpe
     CommonModule
   ],
   templateUrl: './dark-star-charger.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dark-star-charger.component.css',
 })
 export class DarkStarChargerComponent {

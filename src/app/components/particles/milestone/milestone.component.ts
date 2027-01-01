@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import { Milestone } from 'src/app/classes/features/milestone';
 import {MilestoneRecord} from "../../../classes/records/milestones/milestone-record";
 import {Num} from "../../../num";
@@ -8,6 +8,7 @@ import {Styles} from "../../../classes/enums/styles";
     selector: 'app-milestone',
     templateUrl: './milestone.component.html',
     styleUrls: ['./milestone.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MilestoneComponent implements OnInit {

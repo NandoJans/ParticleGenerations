@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {BlueElement} from '../../../classes/features/elements/blue-element';
 import {BluePhaseService, NeutronStarMassMilestone} from '../../../services/blue-phase.service';
 import {Num} from '../../../num';
@@ -16,6 +16,7 @@ interface BackgroundStar {
   selector: 'app-blue-neutron-star',
   templateUrl: './blue-neutron-star.component.html',
   styleUrl: './blue-neutron-star.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BlueNeutronStarComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Automator} from "../../../classes/features/automator";
 import {AutomatorRecord} from "../../../classes/records/automators/automator-record";
 
@@ -6,6 +6,7 @@ import {AutomatorRecord} from "../../../classes/records/automators/automator-rec
     selector: 'app-red-automators',
     templateUrl: './red-automators.component.html',
     styleUrls: ['./red-automators.component.css', '../../automators-page.shared.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RedAutomatorsComponent implements OnInit {

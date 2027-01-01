@@ -44,14 +44,14 @@ export class RedGeneratorExtensionUpgrade extends RedUpgrade {
     ];
     generators.forEach((generator, index) => {
       generator.mulMod = generator.mulMod.mul(ElementCardEffects.lithiumChargeMultiplier);
-      const compare = new Num(index, 0);
-      const effectiveAmount = this.amount.add(ElementCardEffects.boronFreeExtensions);
-      if (effectiveAmount.greq(compare)) {
-        const buff: Num = this.getEffectiveBuffer().pow(effectiveAmount.sub(compare));
-        generator.mulMod = generator.mulMod.mul(buff);
-      }
+      generator.mulMod = generator.mulMod.mul(this.tierMultiplier(index));
     });
     return this.getEffectiveBuffer().pow(this.amount.add(ElementCardEffects.boronFreeExtensions));
+  }
+
+  tierMultiplier(tierIndex: number): Num {
+    const levels = this.amount.add(ElementCardEffects.boronFreeExtensions).sub(new Num(tierIndex, 0));
+    return levels.gt(Num.ZERO) ? this.getEffectiveBuffer().pow(levels) : Num.ONE;
   }
 
   getDescription(): string {

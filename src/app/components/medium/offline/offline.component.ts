@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {OfflineService} from "../../../services/offline.service";
 import {Holding} from "../../../classes/features/holding";
 import {Num} from "../../../num";
@@ -8,6 +8,7 @@ import {LocalStorageHelper} from "../../../classes/helpers/local-storage-helper"
     selector: 'app-offline',
     templateUrl: './offline.component.html',
     styleUrls: ['./offline.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OfflineComponent implements OnInit {

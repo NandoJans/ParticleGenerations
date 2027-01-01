@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {TimelineEvent} from "../../../classes/features/timeline/timeline-event";
 import {Timeline} from "../../../classes/features/timeline/timeline";
 import {Styles} from "../../../classes/enums/styles";
@@ -10,6 +10,7 @@ import {Milestone} from "../../../classes/features/milestone";
     selector: 'app-timeline-event',
     templateUrl: './timeline-event.component.html',
     styleUrls: ['./timeline-event.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TimelineEventComponent implements OnInit {

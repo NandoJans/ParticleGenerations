@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Num} from "../../../num";
 import {Generator} from "../../../classes/features/generator";
 import {GeneratorRecord} from "../../../classes/records/generators/generator-record";
@@ -9,6 +9,7 @@ import {faLock} from "@fortawesome/free-solid-svg-icons";
     selector: 'app-generator',
     templateUrl: './generator.component.html',
     styleUrls: ['./generator.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneratorComponent {

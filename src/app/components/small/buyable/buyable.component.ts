@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {BuyableService} from "../../../services/interactables/buyable.service";
 import {Num} from "../../../num";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
@@ -7,6 +7,7 @@ import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
     selector: 'app-buyable',
     templateUrl: './buyable.component.html',
     styleUrls: ['./buyable.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BuyableComponent implements OnInit {

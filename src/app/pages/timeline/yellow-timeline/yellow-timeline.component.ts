@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Timeline} from "../../../classes/features/timeline/timeline";
 import {TimelineService} from "../../../services/timeline.service";
 
@@ -6,6 +6,7 @@ import {TimelineService} from "../../../services/timeline.service";
     selector: 'app-yellow-timeline',
     templateUrl: './yellow-timeline.component.html',
     styleUrls: ['./yellow-timeline.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YellowTimelineComponent implements OnInit {

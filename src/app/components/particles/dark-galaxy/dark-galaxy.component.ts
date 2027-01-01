@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {DarkGalaxyChallenge} from "../../../classes/features/challenges/dark-galaxy-challenge";
 import {ChallengeRecord} from "../../../classes/records/challenges/challenge-record";
 import {ChallengeService} from "../../../services/interactables/challenge.service";
@@ -16,6 +16,7 @@ interface Star {
   selector: 'app-dark-galaxy',
   imports: [],
   templateUrl: './dark-galaxy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dark-galaxy.component.css',
 })
 export class DarkGalaxyComponent {

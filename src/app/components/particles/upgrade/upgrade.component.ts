@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Upgrade} from "../../../classes/features/upgrade";
 import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
 import {ComponentService} from "../../../services/component.service";
@@ -10,10 +10,12 @@ import {faLock} from "@fortawesome/free-solid-svg-icons";
     selector: 'app-upgrade',
     templateUrl: './upgrade.component.html',
     styleUrls: ['./upgrade.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UpgradeComponent {
   @Input() upgrade: Upgrade = UpgradeRecord.redGeneratorExtension;
+  @Input() visualEffect = false;
   private sub: Subscription;
 
   constructor(

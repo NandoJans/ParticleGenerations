@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {TickService} from "./services/tick.service";
 import {DataManagerService} from "./services/data-manager.service";
 import {App} from "./App";
@@ -12,6 +12,7 @@ import {ChallengeRecord} from "./classes/records/challenges/challenge-record";
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit{

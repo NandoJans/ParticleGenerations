@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {PrestigeLayersService} from "../../services/prestige-layers.service";
 import {App} from "../../App";
 import {HoldingRecord} from "../../classes/records/holdings/holding-record";
@@ -14,6 +14,7 @@ import {BlueParticleHolding} from "../../classes/features/holdings/blue-particle
     selector: 'app-main',
     templateUrl: './main.component.html',
     styleUrls: ['./main.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MainComponent implements OnInit {

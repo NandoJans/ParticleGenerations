@@ -7,20 +7,19 @@
       <span class="orbit orbit-three"></span>
     </div>
     <div class="header-copy">
-      <p class="eyebrow">RED PHASE // PRODUCTION ONLINE</p>
+      <p class="eyebrow">RED PARTICLES</p>
       <h1>Particle Foundry</h1>
-      <p>Build a cascading production line where every generator powers the tier beneath it.</p>
+
     </div>
   </header>
 
-  <div class="flow-guide" aria-label="Production flow">
-    <span>HIGHER TIERS</span>
-    <div class="flow-line"><i></i></div>
-    <strong>PRODUCTION CASCADE</strong>
-    <div class="flow-line reverse"><i></i></div>
-    <span>RED PARTICLES</span>
-  </div>
-
+  @if (nextGenerator; as next) {
+    <div class="unlock-strip">
+      <span>Next unlock <strong>{{ next.displayName }}</strong></span>
+      <progress aria-label="Red particles saved for the next extension" max="100" [value]="extensionProgress"></progress>
+      <span>{{ extension.currency.amount.toString() }} / {{ extension.cost.toString() }} {{ extension.currency.abbreviation }}</span>
+    </div>
+  }
   <section class="element-effects" *ngIf="elementEffects.heliumPower.gt(one) || elementEffects.lithiumChargeRate.gt(zero) || elementEffects.berylliumExtensionStrength.gt(one) || elementEffects.boronExtensionRate.gt(zero)" aria-label="Active blue element modifiers">
     <p class="eyebrow">BLUE ELEMENT MODIFIERS // ACTIVE HERE</p>
     <div class="effect-grid">
@@ -41,19 +40,30 @@
     </div>
 
     <div class="generator-stack">
-      <article class="generator-card" *ngFor="let generator of generators; let index = index">
-        <div class="tier-rail">
-          <span>0{{ index + 1 }}</span>
-          <i></i>
-        </div>
-        <div class="generator-module">
-          <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"></app-generator>
-          <div class="upgrades">
-            <app-upgrade *ngIf="generator.multiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.multiplierUpgrade"></app-upgrade>
-            <app-upgrade *ngIf="generator.buyMultiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.buyMultiplierUpgrade"></app-upgrade>
-          </div>
-        </div>
-      </article>
+      @for (generator of generators; track generator.name) {
+        @if (generator.isUnlocked()) {
+          <article class="generator-card">
+            <div class="tier-rail">
+              <span>{{ generator.rank }}</span>
+
+            </div>
+            <div class="generator-module">
+              @let rate = output(generator);
+              <div class="production" [class.running]="rate.gt(zero)">
+                <span class="rotor" aria-hidden="true"></span>
+                <span class="conduit" aria-hidden="true"><i></i></span>
+                <span>{{ generator.rank === 1 ? 'Red particles' : 'Generator ' + (generator.rank - 1) }}</span>
+                <strong>{{ rate.gt(zero) ? '+' + rate.toString(2) + '/s' : 'Idle' }}</strong>
+              </div>
+              <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"></app-generator>
+              <div class="upgrades">
+                <app-upgrade *ngIf="generator.multiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.multiplierUpgrade"></app-upgrade>
+                <app-upgrade *ngIf="generator.buyMultiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.buyMultiplierUpgrade"></app-upgrade>
+              </div>
+            </div>
+          </article>
+        }
+      }
     </div>
   </section>
 
@@ -65,10 +75,30 @@
       </div>
       <span class="warning-stripe" aria-hidden="true"></span>
     </div>
-    <div class="upgrade-row system-upgrades">
-      <div *ngFor="let upgrade of upgrades">
-        <app-upgrade *ngIf="upgrade.isFirstUnlocked()" [upgrade]="upgrade"></app-upgrade>
-      </div>
+    <div class="system-upgrades">
+      <app-upgrade *ngIf="extension.isFirstUnlocked()" [upgrade]="extension" [visualEffect]="true">
+        <span class="tier-diagram">
+          @for (tier of generators; track tier.rank) {
+            <span [class.online]="tier.isUnlocked()" [class.next]="tier === nextGenerator"
+                  [attr.aria-label]="'Tier ' + tier.rank + (tier.isUnlocked() ? ' unlocked' : ' locked')">
+              {{ tier.rank }}
+              <small>{{ tier.isUnlocked() ? '×' + extension.tierMultiplier($index).toString(2) : '—' }}</small>
+            </span>
+          }
+        </span>
+        <span class="readout">{{ nextGenerator ? 'Next · ' + nextGenerator.displayName : 'All tiers unlocked' }}</span>
+        <small>{{ extension.bought.toString() }} purchased @if (elementEffects.boronFreeExtensions.gt(zero)) { · {{ elementEffects.boronFreeExtensions.toString() }} free }</small>
+      </app-upgrade>
+      <app-upgrade *ngIf="booster.isFirstUnlocked()" [upgrade]="booster" [visualEffect]="true">
+        @let gain = booster.isEnabled() ? (booster.effect || one) : one;
+        <span class="amplifier" [class.powered]="gain.gt(one)">
+          <span class="signal" aria-hidden="true"></span>
+          <b>×{{ gain.toString(3) }}</b>
+          <span class="signal amplified" aria-hidden="true"></span>
+        </span>
+        <span class="readout">All red generators</span>
+        <small>{{ booster.bought.toString() }} boosters purchased</small>
+      </app-upgrade>
     </div>
   </section>
 

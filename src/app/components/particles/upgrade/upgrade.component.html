@@ -11,9 +11,10 @@
   (click)="buy()"
 >
   <h4 *ngIf="getDisplayName() !== ''">{{ getDisplayName() }}</h4>
-  <p class="description" *ngIf="getDescription() !== '' && !isEnhancing()">{{ getDescription() }}</p>
+  <p class="description" *ngIf="!visualEffect && getDescription() !== '' && !isEnhancing()">{{ getDescription() }}</p>
+  @if (visualEffect && !isEnhancing()) { <ng-content></ng-content> }
   <p *ngIf="isEnhancing()">{{ getEnhancementString() }}</p>
-  <p *ngIf="getEffect()" class="effect">{{ getEffect() }}</p>
+  <p *ngIf="!visualEffect && getEffect()" class="effect">{{ getEffect() }}</p>
   <p *ngIf="!getIsMaxed()" class="cost">{{ getCostString() }}</p>
   @if (!isEnabled() || !isUnlocked()) {
     <div class="disabled-overlay">

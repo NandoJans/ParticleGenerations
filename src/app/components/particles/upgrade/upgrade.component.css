@@ -120,7 +120,6 @@ button.buyable::after {
 }
 
 button.buyable:not(.maxed):hover {
-  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent-color) 72%, white);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 23%, transparent), transparent 44%),

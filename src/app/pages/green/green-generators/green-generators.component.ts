@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Generator} from "../../../classes/features/generator";
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
@@ -13,6 +13,7 @@ import {PrestigeLayersService} from "../../../services/prestige-layers.service";
     selector: 'app-green-generators',
     templateUrl: './green-generators.component.html',
     styleUrls: ['./green-generators.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GreenGeneratorsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {StarKeyHolding} from "../../../classes/features/holdings/star-key-holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {YellowKeyHolding} from "../../../classes/features/holdings/yellow-key-holding";
@@ -15,6 +15,7 @@ import {App} from "../../../App";
   selector: 'app-yellow-star-keys-page',
   templateUrl: './yellow-star-keys-page.component.html',
   styleUrl: './yellow-star-keys-page.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class YellowStarKeysPageComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {NavigationsService} from "../../services/navigations.service";
 import {Router} from "@angular/router";
 import {App} from "../../App";
@@ -10,6 +10,7 @@ import {PurchaseAvailabilityService} from "../../services/purchase-availability.
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FooterComponent implements OnInit {

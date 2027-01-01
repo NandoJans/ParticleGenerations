@@ -1,4 +1,4 @@
-import {Component, Input} from "@angular/core";
+import {Component, Input, ChangeDetectionStrategy} from "@angular/core";
 import {
   DarkStarAutomatorStep,
   DarkStarChargerAutomator,
@@ -10,6 +10,7 @@ import {DarkStarCharger} from "../../../classes/features/chargers/dark-star-char
   selector: "app-dark-star-automator",
   templateUrl: "./dark-star-automator.component.html",
   styleUrl: "./dark-star-automator.component.css",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DarkStarAutomatorComponent {

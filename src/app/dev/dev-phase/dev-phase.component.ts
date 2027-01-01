@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { DevPhaseService, PhaseConfig } from '../../services/dev/dev-phase.service';
 
 @Component({
   selector: 'app-dev-phase',
   templateUrl: './dev-phase.component.html',
   styleUrl: './dev-phase.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DevPhaseComponent {

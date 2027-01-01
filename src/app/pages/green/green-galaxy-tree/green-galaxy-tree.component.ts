@@ -6,7 +6,8 @@ import {
   HostBinding,
   OnDestroy,
   OnInit,
-  ViewChild
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {Upgrade} from "../../../classes/features/upgrade";
 import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
@@ -38,6 +39,7 @@ interface Star {
   selector: 'app-green-galaxy-tree',
   templateUrl: './green-galaxy-tree.component.html',
   styleUrls: ['./green-galaxy-tree.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GreenGalaxyTreeComponent implements OnInit, AfterViewInit, OnDestroy {

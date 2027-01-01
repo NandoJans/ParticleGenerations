@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Upgrade} from "../../../classes/features/upgrade";
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
@@ -8,6 +8,7 @@ import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
     selector: 'app-red-accelerators',
     templateUrl: './red-accelerators.component.html',
     styleUrls: ['./red-accelerators.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RedAcceleratorsComponent implements OnInit {

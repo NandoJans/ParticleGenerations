@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import {PrestigeLayersService} from "../../../services/prestige-layers.service";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {PrestigeLayer} from "../../../classes/features/prestiges/prestige-layer";
@@ -10,6 +10,7 @@ import {Challenge} from "../../../classes/features/challenge";
     selector: 'app-prestige-button',
     templateUrl: './prestige-button.component.html',
     styleUrls: ['./prestige-button.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PrestigeButtonComponent implements OnInit {

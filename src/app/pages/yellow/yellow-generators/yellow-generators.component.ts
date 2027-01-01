@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
 import {GeneratorRecord} from "../../../classes/records/generators/generator-record";
@@ -10,6 +10,7 @@ import {Upgrade} from "../../../classes/features/upgrade";
     selector: 'app-yellow-generators',
     templateUrl: './yellow-generators.component.html',
     styleUrls: ['./yellow-generators.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class YellowGeneratorsComponent implements OnInit {

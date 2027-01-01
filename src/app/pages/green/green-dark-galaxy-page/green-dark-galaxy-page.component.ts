@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {AppModule} from "../../../app.module";
 import {Holding} from "../../../classes/features/holding";
 import {HoldingRecord} from "../../../classes/records/holdings/holding-record";
@@ -11,6 +11,7 @@ import {DarkStarCharger} from "../../../classes/features/chargers/dark-star-char
   selector: 'app-green-dark-galaxy-page',
   templateUrl: './green-dark-galaxy-page.component.html',
   styleUrl: './green-dark-galaxy-page.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GreenDarkGalaxyPageComponent {

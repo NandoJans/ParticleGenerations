@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Automator} from "../../../classes/features/automator";
 import {LocalStorageHelper} from "../../../classes/helpers/local-storage-helper";
 import {faChevronDown, faChevronUp} from "@fortawesome/free-solid-svg-icons";
@@ -7,6 +7,7 @@ import {faChevronDown, faChevronUp} from "@fortawesome/free-solid-svg-icons";
   selector: 'app-automator-section',
   templateUrl: './automator-section.component.html',
   styleUrl: './automator-section.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutomatorSectionComponent implements OnInit {

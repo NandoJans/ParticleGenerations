@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {BalanceService} from "../../services/dev/balance.service";
 
 @Component({
   selector: 'app-balance',
   templateUrl: './balance.component.html',
   styleUrl: './balance.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class BalanceComponent {

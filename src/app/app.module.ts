@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -120,7 +120,7 @@ import {DarkStarAutomatorComponent} from "./components/particles/dark-star-autom
     DarkGalaxyComponent,
     DarkStarChargerComponent,
   ],
-  providers: [],
+  providers: [provideZoneChangeDetection()],
   exports: [
     ButtonComponent,
     NumberDisplayComponent,
