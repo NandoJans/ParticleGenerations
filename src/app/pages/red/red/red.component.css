@@ -267,7 +267,7 @@ h2 {
   .foundry-info { width: 100%; }
 }
 
-.unlock-strip, .production {
+.unlock-strip {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -284,36 +284,6 @@ h2 {
 .unlock-strip strong { color: #ffceaa; margin-left: .5rem; }
 .unlock-strip progress { flex: 1 1 8rem; height: .65rem; accent-color: var(--foundry-orange); }
 .generator-bay { margin-top: 1rem; }
-.production {
-  padding: .8rem 1.4rem;
-  min-height: 2rem;
-  background: radial-gradient(ellipse at left, #332020, #100c0c 70%);
-  border-bottom: 1px solid #402425;
-}
-.production strong { margin-left: auto; }
-.running strong { color: #ffbf82; }
-.rotor {
-  flex: 0 0 auto;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  border: 2px solid #67433c;
-  background: radial-gradient(circle, #dac7ac 10%, #281819 14% 27%, transparent 30%),
-    repeating-conic-gradient(#76534c 0 36deg, #261819 38deg 60deg);
-}
-.running .rotor {
-  border-color: #db784e;
-  background: radial-gradient(circle, #fff5cb 10%, #893a26 14% 27%, transparent 30%),
-    repeating-conic-gradient(#f7874d 0 36deg, #542522 38deg 60deg);
-  animation: rotor-turn 4s linear infinite;
-}
-.conduit { width: clamp(2rem, 12%, 8rem); height: .45rem; background: #432825; overflow: hidden; }
-.running .conduit i {
-  display: block;
-  height: 100%;
-  background: repeating-linear-gradient(90deg, transparent 0 13px, #ffae73 14px 18px);
-  animation: convey .8s linear infinite;
-}
 .system-upgrades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 :host ::ng-deep .system-upgrades app-upgrade button { width: 100%; margin: 0; height: 100%; }
 .tier-diagram, .amplifier {
@@ -358,12 +328,10 @@ h2 {
 .powered .amplified { height: 1.8rem; background-image: repeating-linear-gradient(90deg, #ffbe7b 0 3px, transparent 3px 6px); animation: convey 1.2s linear infinite; }
 .readout { display: block; color: #ffceaa; margin-bottom: .35rem; }
 .system-upgrades small { color: #c1a6a0; }
-@keyframes rotor-turn { to { transform: rotate(1turn); } }
 @keyframes convey { to { background-position: 18px 0; } }
 @media (max-width: 550px) {
   .system-upgrades { grid-template-columns: 1fr; }
-  .production { gap: .6rem; padding-inline: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .running .rotor, .running .conduit i, .powered .amplified, .core { animation: none; }
+  .powered .amplified, .core { animation: none; }
 }

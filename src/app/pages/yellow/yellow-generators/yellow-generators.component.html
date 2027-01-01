@@ -39,7 +39,8 @@
       <article class="generator-card" *ngFor="let generator of generators; let index = index">
         <div class="tier-rail"><span>0{{ index + 1 }}</span><i></i></div>
         <div class="generator-module">
-          <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"></app-generator>
+          <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"
+            [tubeOutput]="generator.rank === 1 ? 'Yellow power' : 'Generator ' + (generator.rank - 1)"></app-generator>
           <div class="upgrades">
             <app-upgrade *ngIf="generator.multiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.multiplierUpgrade"></app-upgrade>
             <app-upgrade *ngIf="generator.buyMultiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.buyMultiplierUpgrade"></app-upgrade>

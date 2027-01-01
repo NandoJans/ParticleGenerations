@@ -1,4 +1,5 @@
 import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import {App} from '../../../App';
 import {Num} from "../../../num";
 import {Generator} from "../../../classes/features/generator";
 import {GeneratorRecord} from "../../../classes/records/generators/generator-record";
@@ -14,6 +15,27 @@ import {faLock} from "@fortawesome/free-solid-svg-icons";
 })
 export class GeneratorComponent {
   @Input() generator: Generator = GeneratorRecord.firstRedGenerator;
+
+  @Input() tubeOutput = '';
+  private laneIndices: number[] = [];
+
+  get lanes(): number[] {
+    if (this.laneIndices.length !== this.generator.rank) {
+      this.laneIndices = Array.from({length: this.generator.rank}, (_, index) => index);
+    }
+    return this.laneIndices;
+  }
+
+  get travelSeconds(): number {
+    const exponent = Math.min(200, Math.max(1, this.generator.multiplier.exponent));
+    const speed = 1 + 9 * (exponent - 1) / 199;
+    return 6 / speed;
+  }
+
+  get outputRate(): Num {
+    if (!this.isEnabled() || !this.isUnlocked() || App.isHalting()) return Num.ZERO;
+    return this.generator.amount.mul(this.generator.multiplier);
+  }
 
   constructor(
     private enhancementService: EnhancementService

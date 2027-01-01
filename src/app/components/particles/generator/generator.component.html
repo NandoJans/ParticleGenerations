@@ -19,7 +19,10 @@
     <p>{{ getAmount().toString() }}</p>
     <p>{{ getMultiplier().toString(2) }}x</p>
   </div>
-  <p>Cost: {{ getCost() }} {{ getCurrencyAbbreviation() }}</p>
+  <p class="purchase-price">
+    <span class="purchase-cue">Buy</span>
+    <span>Cost: {{ getCost() }} {{ getCurrencyAbbreviation() }}</span>
+  </p>
   <div class="challenge-disabled" style="display: none;">
     <h2>Challenge Disabled</h2>
   </div>
@@ -29,3 +32,17 @@
     </div>
   }
 </button>
+@if (tubeOutput) {
+  @let rate = outputRate;
+  <figure [class]="'transport ' + generator.style" [class.flowing]="rate.mantissa > 0">
+    <figcaption>
+      <span>{{ tubeOutput }}</span>
+      <strong>{{ rate.mantissa > 0 ? '+' + rate.toString(2) + '/s' : 'Idle' }}</strong>
+    </figcaption>
+    <div class="tube" aria-hidden="true" [style.--travel-time]="travelSeconds + 's'">
+      @for (lane of lanes; track lane) {
+        <div class="lane"><i [style.left.px]="-lane * 27"></i></div>
+      }
+    </div>
+  </figure>
+}

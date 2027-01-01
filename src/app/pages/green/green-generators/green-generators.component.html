@@ -50,7 +50,8 @@
           <i></i>
         </div>
         <div class="generator-module">
-          <app-generator *ngIf="generator.isUnlocked()" [generator]="generator"></app-generator>
+          <app-generator *ngIf="generator.isUnlocked()" [generator]="generator"
+            [tubeOutput]="generator.rank === 1 ? 'Dark matter' : 'Generator ' + (generator.rank - 1)"></app-generator>
           <div class="upgrades" *ngIf="generator.isUnlocked()">
             <app-upgrade [upgrade]="generator.multiplierUpgrade"></app-upgrade>
             <app-upgrade [upgrade]="generator.buyMultiplierUpgrade"></app-upgrade>

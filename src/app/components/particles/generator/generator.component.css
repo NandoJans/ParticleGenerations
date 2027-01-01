@@ -118,3 +118,68 @@ button.enhanced.enhanced-green {
   --enhancement-color: var(--accent-color-green);
   --linear-gradient-from: var(--background-color-green);
 }
+
+.transport {
+  --plasma: #ff6254;
+  margin: 0;
+  padding: .65rem 1.4rem 1rem;
+  background: #101113;
+}
+.transport.yellow { --plasma: #f7d452; }
+.transport.green { --plasma: #6de6a1; }
+.transport figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: .45rem;
+  color: #b6b5b4;
+  font: 1rem monospace;
+}
+.flowing figcaption strong { color: var(--plasma); }
+
+.tube {
+  position: relative;
+  overflow: hidden;
+  padding: 2px 0;
+  border-block: 2px solid #878584;
+  border-inline: 4px double #737374;
+  border-radius: .45rem;
+  background: linear-gradient(#464447, #151517 23%, #0c0c0e 64%, #383638);
+  box-shadow: inset 0 1px 2px #adadad66, 0 2px 4px #0008;
+}
+.tube::before, .tube::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: -2px;
+  width: 1rem;
+  border: 2px solid #838183;
+  border-left: 4px solid #c0bdbb;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #bbb2, transparent 55%, #0006);
+  box-shadow: 2px 0 2px #0009;
+}
+.tube::before { left: 36%; }
+.tube::after { left: 81%; }
+.lane {
+  position: relative;
+  height: 1.25rem;
+  overflow: hidden;
+}
+.lane + .lane { border-top: 1px solid #ffffff20; }
+.lane i {
+  position: absolute;
+  inset: 0 -160px 0 0;
+  opacity: .22;
+  background:
+    radial-gradient(circle at 12px 38%, var(--plasma) 2px, transparent 3px),
+    radial-gradient(circle at 48px 65%, var(--plasma) 1px, transparent 2px),
+    radial-gradient(circle at 91px 56%, var(--plasma) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 118px 28%, var(--plasma) 1.5px, transparent 2.5px);
+  background-size: 160px 100%;
+}
+.flowing .lane i { opacity: 1; animation: tube-flow var(--travel-time) linear infinite; }
+@keyframes tube-flow { to { transform: translateX(-160px); } }
+@media (prefers-reduced-motion: reduce) {
+  .flowing .lane i { animation: none; }
+}

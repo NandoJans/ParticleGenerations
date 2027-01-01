@@ -15,7 +15,10 @@
   @if (visualEffect && !isEnhancing()) { <ng-content></ng-content> }
   <p *ngIf="isEnhancing()">{{ getEnhancementString() }}</p>
   <p *ngIf="!visualEffect && getEffect()" class="effect">{{ getEffect() }}</p>
-  <p *ngIf="!getIsMaxed()" class="cost">{{ getCostString() }}</p>
+  <p *ngIf="!getIsMaxed()" class="cost purchase-price">
+    <span class="purchase-cue">Buy</span>
+    <span>{{ getCostString() }}</span>
+  </p>
   @if (!isEnabled() || !isUnlocked()) {
     <div class="disabled-overlay">
       <fa-icon [icon]="faLock"></fa-icon>

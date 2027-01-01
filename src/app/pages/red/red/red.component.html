@@ -48,14 +48,8 @@
 
             </div>
             <div class="generator-module">
-              @let rate = output(generator);
-              <div class="production" [class.running]="rate.gt(zero)">
-                <span class="rotor" aria-hidden="true"></span>
-                <span class="conduit" aria-hidden="true"><i></i></span>
-                <span>{{ generator.rank === 1 ? 'Red particles' : 'Generator ' + (generator.rank - 1) }}</span>
-                <strong>{{ rate.gt(zero) ? '+' + rate.toString(2) + '/s' : 'Idle' }}</strong>
-              </div>
-              <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"></app-generator>
+              <app-generator *ngIf="generator.isFirstUnlocked()" [generator]="generator"
+            [tubeOutput]="generator.rank === 1 ? 'Red particles' : 'Generator ' + (generator.rank - 1)"></app-generator>
               <div class="upgrades">
                 <app-upgrade *ngIf="generator.multiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.multiplierUpgrade"></app-upgrade>
                 <app-upgrade *ngIf="generator.buyMultiplierUpgrade.isFirstUnlocked()" [upgrade]="generator.buyMultiplierUpgrade"></app-upgrade>

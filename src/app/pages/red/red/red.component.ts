@@ -1,6 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {GeneratorRecord} from "../../../classes/records/generators/generator-record";
-import {App} from "../../../App";
 import {UpgradeRecord} from "../../../classes/records/upgrades/upgrade-record";
 import {RedGenerator} from "../../../classes/features/generators/red-generator";
 import {BluePhaseService} from '../../../services/blue-phase.service';
@@ -39,9 +38,6 @@ export class RedComponent {
     )));
   }
 
-  output(generator: RedGenerator): Num {
-    return generator.isEnabled() && !App.isHalting() ? generator.amount.mul(generator.multiplier) : Num.ZERO;
-  }
   infoText: string[] = [
     'Welcome to Particle Generations! This is the Red Generators tab, your starting point in the game.',
     'Red generators form the foundation of particle production. The first generator produces red particles directly, while higher-tier generators (2nd, 3rd, etc.) produce the generators below them.',
